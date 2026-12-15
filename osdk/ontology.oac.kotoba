@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7710
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communityvehiclerentalops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7710")
+  (:iri-base "https://itonami.cloud/ns/community-vehicle-rental-ops#")
+
+  (class :community-vehicle-rental-ops/RentalVehicle
+    (:extends [:kotoba/Resource])
+    (:implements [:community-vehicle-rental-ops/DomainGovernedArtifact])
+    (:primary-key :community-vehicle-rental-ops/entityId)
+    (:required [:community-vehicle-rental-ops/entityId :community-vehicle-rental-ops/vin :community-vehicle-rental-ops/licensePlate :community-vehicle-rental-ops/make :community-vehicle-rental-ops/model :community-vehicle-rental-ops/yearOfManufacture :community-vehicle-rental-ops/mileageKm])
+    (:invariant "A RentalVehicle linked to an unresolved RecallNotice or a FleetSafetyEvent with severityLevel >= 4 must have isAvailable set to false.")
+    (:meaning "Enforces that no vehicle with an unresolved recall or critical safety event may be dispatched for rental."))
+
+  (class :community-vehicle-rental-ops/RentalAgreement
+    (:extends [:kotoba/Resource])
+    (:implements [:community-vehicle-rental-ops/DomainGovernedArtifact])
+    (:primary-key :community-vehicle-rental-ops/entityId)
+    (:required [:community-vehicle-rental-ops/entityId :community-vehicle-rental-ops/renterId :community-vehicle-rental-ops/vehicleId :community-vehicle-rental-ops/startDate :community-vehicle-rental-ops/endDate :community-vehicle-rental-ops/dailyRateYen :community-vehicle-rental-ops/status])
+    (:invariant "A RentalAgreement with status 'completed' must have all linked ReconciliationEntry records with isBalanced set to true.")
+    (:meaning "Ensures financial integrity of rental agreements by requiring balanced reconciliation before agreement closure."))
+
+  (class :community-vehicle-rental-ops/RecallNotice
+    (:extends [:kotoba/Resource])
+    (:implements [:community-vehicle-rental-ops/DomainGovernedArtifact])
+    (:primary-key :community-vehicle-rental-ops/entityId)
+    (:required [:community-vehicle-rental-ops/entityId :community-vehicle-rental-ops/recallCode :community-vehicle-rental-ops/affectedVinPattern :community-vehicle-rental-ops/issuedAt :community-vehicle-rental-ops/remedyDescription :community-vehicle-rental-ops/isComplianceResolved])
+    (:invariant "A RentalAgreement cannot be created for a RentalVehicle whose most recent InspectionRecord has isRoadworthy set to false.")
+    (:meaning "Guarantees roadworthiness by blocking rental initiation for vehicles that failed their most recent inspection."))
+
+  (class :community-vehicle-rental-ops/InspectionRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-vehicle-rental-ops/DomainGovernedArtifact])
+    (:primary-key :community-vehicle-rental-ops/entityId)
+    (:required [:community-vehicle-rental-ops/entityId :community-vehicle-rental-ops/vehicleId :community-vehicle-rental-ops/inspectionType :community-vehicle-rental-ops/inspectedAt :community-vehicle-rental-ops/robotId :community-vehicle-rental-ops/conditionScore :community-vehicle-rental-ops/defectsFound])
+    (:invariant "When a RecallNotice.isComplianceResolved is false, all linked RentalVehicle records must have isAvailable set to false until remediation is")
+    (:meaning "Tracks recall remediation across the fleet and prevents rental of non-compliant vehicles."))
+
+  (class :community-vehicle-rental-ops/FleetSafetyEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:community-vehicle-rental-ops/DomainGovernedArtifact])
+    (:primary-key :community-vehicle-rental-ops/entityId)
+    (:required [:community-vehicle-rental-ops/entityId :community-vehicle-rental-ops/vehicleId :community-vehicle-rental-ops/eventType :community-vehicle-rental-ops/occurredAt :community-vehicle-rental-ops/severityLevel :community-vehicle-rental-ops/description :community-vehicle-rental-ops/isResolved])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A safety-related event (incident, near-miss, or maintenance finding) logged against a fleet vehicle."))
+
+  (class :community-vehicle-rental-ops/ReconciliationEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:community-vehicle-rental-ops/DomainGovernedArtifact])
+    (:primary-key :community-vehicle-rental-ops/entityId)
+    (:required [:community-vehicle-rental-ops/entityId :community-vehicle-rental-ops/agreementId :community-vehicle-rental-ops/amountYen :community-vehicle-rental-ops/entryType :community-vehicle-rental-ops/recordedAt :community-vehicle-rental-ops/isBalanced])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A financial reconciliation record matching rental charges against payments and damage assessments."))
+
+  (relation :community-vehicle-rental-ops/vehicleAssignedToAgreement
+    (:from :community-vehicle-rental-ops/RentalVehicle)
+    (:to :community-vehicle-rental-ops/RentalAgreement)
+    (:foreign-key :community-vehicle-rental-ops/entityId))
+
+  (relation :community-vehicle-rental-ops/recallAffectsVehicle
+    (:from :community-vehicle-rental-ops/RecallNotice)
+    (:to :community-vehicle-rental-ops/RentalVehicle)
+    (:foreign-key :community-vehicle-rental-ops/entityId))
+
+  (relation :community-vehicle-rental-ops/inspectionOfVehicle
+    (:from :community-vehicle-rental-ops/InspectionRecord)
+    (:to :community-vehicle-rental-ops/RentalVehicle)
+    (:foreign-key :community-vehicle-rental-ops/entityId))
+
+  (relation :community-vehicle-rental-ops/safetyEventOnVehicle
+    (:from :community-vehicle-rental-ops/FleetSafetyEvent)
+    (:to :community-vehicle-rental-ops/RentalVehicle)
+    (:foreign-key :community-vehicle-rental-ops/entityId))
+
+  (relation :community-vehicle-rental-ops/reconciliationForAgreement
+    (:from :community-vehicle-rental-ops/ReconciliationEntry)
+    (:to :community-vehicle-rental-ops/RentalAgreement)
+    (:foreign-key :community-vehicle-rental-ops/entityId))
+
+  (action :community-vehicle-rental-ops/register-rental-vehicle
+    (:target :community-vehicle-rental-ops/RentalVehicle)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add a new vehicle to the rental fleet with initial inspection and compliance status."))
+
+  (action :community-vehicle-rental-ops/initiate-rental-agreement
+    (:target :community-vehicle-rental-ops/RentalAgreement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new rental agreement linking a renter to an available vehicle."))
+
+  (action :community-vehicle-rental-ops/log-recall-notice
+    (:target :community-vehicle-rental-ops/RecallNotice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a manufacturer recall and identify affected vehicles in the fleet."))
+
+  (action :community-vehicle-rental-ops/record-robotics-inspection
+    (:target :community-vehicle-rental-ops/InspectionRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log the results of a robotics-assisted vehicle condition inspection at pickup or return."))
+
+  (action :community-vehicle-rental-ops/file-fleet-safety-event
+    (:target :community-vehicle-rental-ops/FleetSafetyEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Report a safety incident, near-miss, or maintenance finding against a fleet vehicle."))
+
+  (action :community-vehicle-rental-ops/settle-reconciliation-entry
+    (:target :community-vehicle-rental-ops/ReconciliationEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a reconciliation entry as balanced after matching charges against payments."))
+
+)
