@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-771-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic7710",
+  "ontologySha256": "0c3149c7e7de6aa61725faf3ba79af88d69e4f4db4fd10dfeb07544cd20d3e3d",
+  "ontologyMetadataSha256": "6f396bed40303dcbc7b050e447e07c107f33d2e689fde469f10291615a39aad1",
+  "sdkTreeSha256": "a1080474f456341e96a5ab1c2669d70fe0cda79e13de397e35a1e18499c9085b",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d29d31c530f59aa9f26af0c4ba9fbd96ad51e514a767864df06a19405ee27b1b"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "c966555da29c97086a7d06a1f12438a926e7e3c7fa2da71be0531a785dc07acf"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2ae8ba2e6d45b368775d2f53d20a7348143bc98ab1f7a7bc08f089cf09194b1b"
+    },
+    {
+      "path": "sdk/ontology/actions/fileFleetSafetyEvent.ts",
+      "sha256": "ebc2386fed6a38788ab5d247a1eb0a9f6ce1baedc865805821fb15b0105c11ae"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateRentalAgreement.ts",
+      "sha256": "74c13d230482d18ebb6838f2982b378e1e0efa0ed964eff6ed3ced284a7a95ad"
+    },
+    {
+      "path": "sdk/ontology/actions/logRecallNotice.ts",
+      "sha256": "cda582786f7c17221a6ade997ca78608fd5f2c01fadb4778898fdefca4677123"
+    },
+    {
+      "path": "sdk/ontology/actions/recordRoboticsInspection.ts",
+      "sha256": "86de9c6661a0613657c270593998f2ccd616d39f7f028021cb8e0540f6794df8"
+    },
+    {
+      "path": "sdk/ontology/actions/registerRentalVehicle.ts",
+      "sha256": "6f5071e27f16e3a7ef2dc06fb494a1cdad8e7d7dced4a433d8a3bd06712e7e05"
+    },
+    {
+      "path": "sdk/ontology/actions/settleReconciliationEntry.ts",
+      "sha256": "e4099b7722ed1f8854f5c700a1c67da91aaed91caf3d80e6fe24d5121e5279a7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "34d81885573e528e2fcd5b2069aecfc8af763af9abca28639d091dea959b0889"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5177c88bed6f45968c099b5b5c8840c9d21f4f1683dbaddbe62b28bd4376cc81"
+    },
+    {
+      "path": "sdk/ontology/objects/FleetSafetyEvent.ts",
+      "sha256": "0df4fe0f58d0c6193e09c112ab472c94a55c6f49e760f45fc039f0d9a9a0d797"
+    },
+    {
+      "path": "sdk/ontology/objects/InspectionRecord.ts",
+      "sha256": "9908f7a92403aa9a35164dc0957991ab44e44a5ed6a5a6fa229ead834334db22"
+    },
+    {
+      "path": "sdk/ontology/objects/RecallNotice.ts",
+      "sha256": "4d20de13ee8cb03588eb2e99c4de9e8d33e4134320ec3e4d75c6916ce5bac3f1"
+    },
+    {
+      "path": "sdk/ontology/objects/ReconciliationEntry.ts",
+      "sha256": "f845ab86a1584ba48a3db33c9da3cae9f5030b97445fb51b0dd810ce3697eac5"
+    },
+    {
+      "path": "sdk/ontology/objects/RentalAgreement.ts",
+      "sha256": "ba7377638868c47c9a51b2db1dc9861520c394e94d01210487e0c3eba7a31587"
+    },
+    {
+      "path": "sdk/ontology/objects/RentalVehicle.ts",
+      "sha256": "90ff78920ffd5aa55ac6a1ba8dd8dd3b9001bd9c79d9f359bc7ee11c30e0e8a8"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
